@@ -1,0 +1,27 @@
+{
+  "video_keycut_start": {
+    "prefix": "video_keycut_start",
+    "body": "video_keycut_start()",
+    "description": "Video Keycut \u00b7 Snap a requested cut forward to the next eligible keyframe and preserve the resulting sample boundary."
+  },
+  "video_keycut_step": {
+    "prefix": "video_keycut_step",
+    "body": "video_keycut_step(${1:snapshot}, ${2:event}, ${3:value})",
+    "description": "Video Keycut \u00b7 Snap a requested cut forward to the next eligible keyframe and preserve the resulting sample boundary."
+  },
+  "video_keycut_command": {
+    "prefix": "video_keycut_command",
+    "body": "video_keycut_command(${1:snapshot})",
+    "description": "Video Keycut \u00b7 Snap a requested cut forward to the next eligible keyframe and preserve the resulting sample boundary."
+  },
+  "video_keycut_replay": {
+    "prefix": "video_keycut_replay",
+    "body": "video_keycut_replay(${1:events}, ${2:values})",
+    "description": "Video Keycut \u00b7 Snap a requested cut forward to the next eligible keyframe and preserve the resulting sample boundary."
+  },
+  "Import video_keycut": {
+    "prefix": "use_video_keycut",
+    "body": "use vendor::video_keycut::video_keycut;",
+    "description": "Import the installed Video Keycut module"
+  }
+}

@@ -1,0 +1,63 @@
+// Snap a requested cut forward to the next eligible keyframe and preserve the resulting sample boundary.
+use std::cli;
+
+pub fn video_keycut_start() -> vector { [0, 0, 0] }
+
+pub fn video_keycut_step(snapshot: vector, event: str, value: f64) -> vector {
+    if len(snapshot) != 3 { return []; }
+    let phase = at(snapshot, 0);
+    let saved = at(snapshot, 1);
+    let previous = at(snapshot, 2);
+    if !(phase >= 0.0 && phase < 4.0 && phase % 1.0 == 0.0 && previous >= 0.0 && previous < 6.0 && previous % 1.0 == 0.0 && saved >= 0.0 && saved <= 9007199254740991.0 && saved % 1.0 == 0.0) { return []; }
+    if !(value >= 0.0 && value <= 1000000000.0 && value % 1.0 == 0.0) { return [phase, saved, 0]; }
+    // idle
+    if phase == 0.0 {
+        if event == "cut" {
+            return [1, value, 1]; // request_keyframe
+        }
+    }
+    // seeking
+    if phase == 1.0 {
+        if event == "keyframe" && value<saved {
+            return [1, saved, 2]; // skip_keyframe
+        }
+        if event == "keyframe" && value>=saved {
+            return [2, value, 3]; // split_at
+        }
+        if event == "cancel" {
+            return [0, 0.0, 5]; // clear_cut
+        }
+    }
+    // cutting
+    if phase == 2.0 {
+        if event == "confirm" && value==saved {
+            return [3, saved, 4]; // index_clip
+        }
+    }
+    [phase, saved, 0]
+}
+
+pub fn video_keycut_command(snapshot: vector) -> str {
+    if len(snapshot) != 3 { return "invalid"; }
+    let action = at(snapshot, 2);
+    if action == 0.0 { return "reject"; }
+    if action == 1.0 { return "request_keyframe"; }
+    if action == 2.0 { return "skip_keyframe"; }
+    if action == 3.0 { return "split_at"; }
+    if action == 4.0 { return "index_clip"; }
+    if action == 5.0 { return "clear_cut"; }
+    "invalid"
+}
+
+// Stop at the first rejected event. No host effects run during replay.
+pub fn video_keycut_replay(events: arglist, values: vector) -> vector {
+    if args_len(events) != len(values) { return []; }
+    let mut state = video_keycut_start();
+    let mut i = 0;
+    while i < len(values) {
+        state = video_keycut_step(state, args_at(events, i), at(values, i));
+        if at(state, 2) == 0.0 { return []; }
+        i += 1;
+    }
+    state
+}

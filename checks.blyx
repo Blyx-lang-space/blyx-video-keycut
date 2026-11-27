@@ -1,0 +1,33 @@
+use std::cli;
+use vendor::video_keycut::video_keycut;
+
+fn main() {
+    let mut state = video_keycut_start();
+    state = video_keycut_step(state, "cut", 40.0);
+    println!(video_keycut_command(state));
+    state = video_keycut_step(state, "keyframe", 35.0);
+    println!(video_keycut_command(state));
+    state = video_keycut_step(state, "keyframe", 48.0);
+    println!(video_keycut_command(state));
+    state = video_keycut_step(state, "confirm", 48.0);
+    println!(video_keycut_command(state));
+    println!(len(video_keycut_step([], "bad", 0.0)));
+    println!(video_keycut_command(video_keycut_step(video_keycut_start(), "unrecognized", 0.0)));
+    println!(len(video_keycut_replay(args_new(), [1])));
+    let mut events = args_new();
+    events = args_push(events, "cut");
+    events = args_push(events, "keyframe");
+    events = args_push(events, "keyframe");
+    events = args_push(events, "confirm");
+    println!(video_keycut_command(video_keycut_replay(events, [40, 35, 48, 48])));
+    let branch_0 = video_keycut_step([0, 0, 0], "cut", 0.0);
+    println!(at(branch_0, 0) == 1.0 && at(branch_0, 1) == 0.0 && video_keycut_command(branch_0) == "request_keyframe");
+    let branch_1 = video_keycut_step([1, 1, 0], "keyframe", 0.0);
+    println!(at(branch_1, 0) == 1.0 && at(branch_1, 1) == 1.0 && video_keycut_command(branch_1) == "skip_keyframe");
+    let branch_2 = video_keycut_step([1, 0, 0], "keyframe", 0.0);
+    println!(at(branch_2, 0) == 2.0 && at(branch_2, 1) == 0.0 && video_keycut_command(branch_2) == "split_at");
+    let branch_3 = video_keycut_step([2, 0, 0], "confirm", 0.0);
+    println!(at(branch_3, 0) == 3.0 && at(branch_3, 1) == 0.0 && video_keycut_command(branch_3) == "index_clip");
+    let branch_4 = video_keycut_step([1, 0, 0], "cancel", 0.0);
+    println!(at(branch_4, 0) == 0.0 && at(branch_4, 1) == 0.0 && video_keycut_command(branch_4) == "clear_cut");
+}
