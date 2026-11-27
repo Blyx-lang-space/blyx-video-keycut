@@ -2,7 +2,9 @@
 
 Snap a requested cut forward to the next eligible keyframe and preserve the resulting sample boundary.
 
-Audio, images and video · framework · 0.1.1
+Audio, images and video · framework · 0.1.2
+
+Framework bird: Wilson's bird-of-paradise.
 
 ## Drive the workflow
 
@@ -31,10 +33,10 @@ blyxc native-run main.blyx -- cut 40 keyframe 35 keyframe 48 confirm 48
 ## Try the published project
 
 ```sh
-nest demo video_keycut@0.1.1
+nest demo video_keycut@0.1.2
 blyxc native-run video_keycut-demo/main.blyx
 ```
 
-Install with `nest add video_keycut@0.1.1` and import `vendor::video_keycut::video_keycut`.
+Install with `nest add video_keycut@0.1.2` and import `vendor::video_keycut::video_keycut`.
 
 Maintained by Rahul Chaube. [Blyx](https://www.blyx-lang.space) · [GitHub](https://github.com/Rahulchaube1) · [LinkedIn](https://www.linkedin.com/in/rahulchaube1) · [Sponsor](https://github.com/sponsors/Rahulchaube1)

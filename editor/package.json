@@ -2,7 +2,7 @@
   "name": "blyx-video-keycut",
   "displayName": "Video Keycut for Blyx",
   "publisher": "RahulChaube",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Snap a requested cut forward to the next eligible keyframe and preserve the resulting sample boundary.",
   "license": "MIT",
   "engines": {
