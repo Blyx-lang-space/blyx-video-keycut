@@ -8,6 +8,9 @@ Audio, images and video · framework · 0.1.2
 
 Framework bird: Wilson's bird-of-paradise.
 
+<!-- blyx-repository-traffic -->
+[![GitHub views, clones, stars and forks for blyx-video-keycut](https://raw.githubusercontent.com/Rahulchaube1/blyxxxx/refs/heads/codex/github-traffic/cards/blyx-video-keycut.svg)](https://github.com/Rahulchaube1/blyxxxx/blob/codex/github-traffic/README.md#blyx-video-keycut)
+
 ## Drive the workflow
 
 Start with `video_keycut_start()`. For each event call `video_keycut_step(snapshot, event, value)`, persist the returned snapshot, and dispatch `video_keycut_command(snapshot)` to your application’s adapter. The host owns I/O, event ordering, duplicate detection and durable command delivery. A matching event produces one command. Rejected events retain the phase and saved quantity. An invalid snapshot yields an empty vector.
