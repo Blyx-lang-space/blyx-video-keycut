@@ -1,0 +1,53 @@
+// Return zero on success or the one-based number of the first failed installation check.
+use std::cli;
+use video_keycut;
+
+pub fn video_keycut_verify_install() -> i64 {
+    let mut state = video_keycut_start();
+    state = video_keycut_step(state, "cut", 40.0);
+    if (video_keycut_command(state)) != "request_keyframe" { return 1; }
+    state = video_keycut_step(state, "keyframe", 35.0);
+    if (video_keycut_command(state)) != "skip_keyframe" { return 2; }
+    state = video_keycut_step(state, "keyframe", 48.0);
+    if (video_keycut_command(state)) != "split_at" { return 3; }
+    state = video_keycut_step(state, "confirm", 48.0);
+    if (video_keycut_command(state)) != "index_clip" { return 4; }
+    if (len(video_keycut_step([], "bad", 0.0))) != 0 { return 5; }
+    if (video_keycut_command(video_keycut_step(video_keycut_start(), "unrecognized", 0.0))) != "reject" { return 6; }
+    if (len(video_keycut_replay(args_new(), [1]))) != 0 { return 7; }
+    let mut events = args_new();
+    events = args_push(events, "cut");
+    events = args_push(events, "keyframe");
+    events = args_push(events, "keyframe");
+    events = args_push(events, "confirm");
+    if (video_keycut_command(video_keycut_replay(events, [40, 35, 48, 48]))) != "index_clip" { return 8; }
+    let branch_0 = video_keycut_step([0, 0, 0], "cut", 0.0);
+    if (at(branch_0, 0) == 1.0 && at(branch_0, 1) == 0.0 && video_keycut_command(branch_0) == "request_keyframe") != true { return 9; }
+    let branch_1 = video_keycut_step([1, 1, 0], "keyframe", 0.0);
+    if (at(branch_1, 0) == 1.0 && at(branch_1, 1) == 1.0 && video_keycut_command(branch_1) == "skip_keyframe") != true { return 10; }
+    let branch_2 = video_keycut_step([1, 0, 0], "keyframe", 0.0);
+    if (at(branch_2, 0) == 2.0 && at(branch_2, 1) == 0.0 && video_keycut_command(branch_2) == "split_at") != true { return 11; }
+    let branch_3 = video_keycut_step([2, 0, 0], "confirm", 0.0);
+    if (at(branch_3, 0) == 3.0 && at(branch_3, 1) == 0.0 && video_keycut_command(branch_3) == "index_clip") != true { return 12; }
+    let branch_4 = video_keycut_step([1, 0, 0], "cancel", 0.0);
+    if (at(branch_4, 0) == 0.0 && at(branch_4, 1) == 0.0 && video_keycut_command(branch_4) == "clear_cut") != true { return 13; }
+    0
+}
+
+// Describe a failing installation check without writing to standard output.
+pub fn video_keycut_check_name(code: i64) -> str {
+    if code == 1 { return "cut 40.0: request_keyframe"; }
+    if code == 2 { return "keyframe 35.0: skip_keyframe"; }
+    if code == 3 { return "keyframe 48.0: split_at"; }
+    if code == 4 { return "confirm 48.0: index_clip"; }
+    if code == 5 { return "len(video_keycut_step([], \"bad\", 0.0))"; }
+    if code == 6 { return "video_keycut_command(video_keycut_step(video_keycut_start(), \"unrecognized\", 0.0))"; }
+    if code == 7 { return "len(video_keycut_replay(args_new(), [1]))"; }
+    if code == 8 { return "video_keycut_command(video_keycut_replay(events, [40, 35, 48, 48]))"; }
+    if code == 9 { return "at(branch_0, 0) == 1.0 && at(branch_0, 1) == 0.0 && video_keycut_command(branch_0) == \"request_keyframe\""; }
+    if code == 10 { return "at(branch_1, 0) == 1.0 && at(branch_1, 1) == 1.0 && video_keycut_command(branch_1) == \"skip_keyframe\""; }
+    if code == 11 { return "at(branch_2, 0) == 2.0 && at(branch_2, 1) == 0.0 && video_keycut_command(branch_2) == \"split_at\""; }
+    if code == 12 { return "at(branch_3, 0) == 3.0 && at(branch_3, 1) == 0.0 && video_keycut_command(branch_3) == \"index_clip\""; }
+    if code == 13 { return "at(branch_4, 0) == 0.0 && at(branch_4, 1) == 0.0 && video_keycut_command(branch_4) == \"clear_cut\""; }
+    ""
+}
