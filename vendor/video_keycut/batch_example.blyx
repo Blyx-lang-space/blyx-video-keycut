@@ -1,0 +1,13 @@
+use std::cli;
+use video_keycut;
+use batch;
+
+fn main() {
+    let first = video_keycut_replay_chunk(video_keycut_start(), args_push(args_push(args_new(), "cut"), "unrecognized"), [40.0, 0]);
+    let checkpoint = video_keycut_resume(first);
+    let tail = video_keycut_replay_chunk(checkpoint, args_push(args_push(args_push(args_new(), "keyframe"), "keyframe"), "confirm"), [35.0, 48.0, 48.0]);
+    println!("Accepted events before retry");
+    println!(at(first, 1));
+    println!(video_keycut_command(checkpoint));
+    println!(video_keycut_command(video_keycut_resume(tail)));
+}
